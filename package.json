@@ -1,0 +1,78 @@
+{
+    "name": "offline-kit-tauri",
+    "version": "0.1.0",
+    "description": "Offline support for Tauri desktop apps: typed request errors, connectivity monitoring, a scoped TTL response cache persisted through tauri-plugin-store (or localStorage), and an offline-aware cached-GET flow",
+    "keywords": [
+        "tauri",
+        "offline",
+        "offline-first",
+        "cache",
+        "connectivity",
+        "desktop",
+        "tauri-plugin-store",
+        "typescript"
+    ],
+    "license": "MIT",
+    "author": "Samad Ali",
+    "homepage": "https://github.com/samadali1/offline-kit-tauri#readme",
+    "bugs": {
+        "url": "https://github.com/samadali1/offline-kit-tauri/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/samadali1/offline-kit-tauri.git"
+    },
+    "type": "module",
+    "sideEffects": false,
+    "main": "./dist/index.js",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js",
+            "default": "./dist/index.js"
+        },
+        "./store": {
+            "types": "./dist/tauri-store-adapter.d.ts",
+            "import": "./dist/tauri-store-adapter.js",
+            "default": "./dist/tauri-store-adapter.js"
+        }
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE"
+    ],
+    "engines": {
+        "node": ">=18"
+    },
+    "scripts": {
+        "build": "rm -rf dist && tsc -p tsconfig.json",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "test:coverage": "vitest run --coverage",
+        "typecheck": "tsc -p tsconfig.test.json --noEmit",
+        "prepublishOnly": "npm test && npm run typecheck",
+        "prepack": "npm run build"
+    },
+    "peerDependencies": {
+        "@tauri-apps/plugin-store": "^2"
+    },
+    "peerDependenciesMeta": {
+        "@tauri-apps/plugin-store": {
+            "optional": true
+        }
+    },
+    "devDependencies": {
+        "@tauri-apps/plugin-store": "^2.4.4",
+        "@vitest/coverage-v8": "^3.2.4",
+        "typescript": "^6.0.2",
+        "vitest": "^3.2.4"
+    },
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org"
+    }
+}
